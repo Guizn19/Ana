@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Aniversário, Ana Clara</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffd6e0, #fff5f7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      color: #333;
+    }
+    h1 {
+      color: #e63972;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 0 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      max-width: 320px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin: 20px auto;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+    }
+    .card.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    button {
+      background: #e63972;
+      border: none;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 20px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #d0275f;
+    }
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      color: #e63972;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+    .final-message {
+      display: none;
+      font-size: 18px;
+      text-align: center;
+      max-width: 500px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      color: #d0275f;
+      animation: fadeIn 2s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Feliz Aniversário, minha gatinha ❤️</h1>
+  <div id="cards"></div>
+  <button id="nextBtn">Abrir cartinha</button>
+
+  <div class="hearts" id="hearts"></div>
+  <div id="finalMessage" class="final-message"></div>
+
+  <script>
+    const mensagens = [
+      "Ana Clara, hoje é um dia especial porque o mundo ganhou você.",
+      "Minha gatinha, você enche minha vida de amor e alegria todos os dias.",
+      "Eu sou muito grato por ter você ao meu lado, com seu sorriso lindo e sua luz.",
+      "Desejo que todos os seus sonhos se realizem, porque você merece o mundo.",
+      "Os melhores momentos são com toda certeza os que eu te irrito 😂 nos divertimos muito juntos 💗",
+      "Parabéns, meu amor. Que esse aniversário seja só o começo de momentos incríveis que ainda vamos viver juntos. ❤️"
+    ];
+
+    const finalText = "Passando mais um aniversário ao seu lado, esse é somente um de vários que vamos ter juntos! É o seu dia meu amor. Ainda vou te dar muita coisa mesmo, esse mês seu presente vai se atrasar um pouco por conta dos problemas que apareceram, mas eu te juro que vou me esforçar e te dar tudo do bom e do melhor, sem esses atrasos. E no final ser um futuro bom marido pra você <3";
+
+    let index = 0;
+    const cardsContainer = document.getElementById('cards');
+    const nextBtn = document.getElementById('nextBtn');
+    const finalMessage = document.getElementById('finalMessage');
+
+    nextBtn.addEventListener('click', () => {
+      if (index < mensagens.length) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerText = mensagens[index];
+        cardsContainer.appendChild(card);
+        setTimeout(() => card.classList.add('active'), 50);
+        index++;
+        if (index === mensagens.length) {
+          nextBtn.innerText = 'Te amo ❤️';
+        }
+      } else if (index === mensagens.length) {
+        // mostrar mensagem final
+        finalMessage.innerText = finalText;
+        finalMessage.style.display = 'block';
+        nextBtn.style.display = 'none';
+      }
+    });
+
+    // floating hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+      heart.style.animationDuration = 4 + Math.random() * 4 + 's';
+      document.getElementById('hearts').appendChild(heart);
+
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 400);
+  </script>
+</body>
+</html>
